@@ -1,12 +1,36 @@
 {
-  "date": "2026-12-12T14:40:21.323Z",
+  "date": "2026-12-12T14:49:08.277Z",
   "results": [
+    {
+      "name": "100 KB image",
+      "ok": true,
+      "bytes": 99257,
+      "identical": true,
+      "seconds": 3.856,
+      "relayedFrames": 103,
+      "droppedFrames": 0,
+      "goodputKBps": 25.7,
+      "externalRequests": 0,
+      "wall": 5.682
+    },
+    {
+      "name": "start receiving halfway",
+      "ok": true,
+      "bytes": 150000,
+      "identical": true,
+      "seconds": 6.002,
+      "relayedFrames": 161,
+      "droppedFrames": 0,
+      "goodputKBps": 25,
+      "externalRequests": 0,
+      "wall": 13.567
+    },
     {
       "name": "fast preset with 720p camera: documented limit + guidance shown",
       "ok": true,
       "transferred": false,
       "guidance": "Move closer",
-      "wall": 21.037
+      "wall": 21.001
     }
   ]
 }

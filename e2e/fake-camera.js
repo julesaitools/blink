@@ -22,7 +22,9 @@
   }
   nctx.putImageData(nd, 0, 0);
   navigator.mediaDevices.getUserMedia = async () => stream;
-  const opts = { rot: 4, skew: 0.04, blur: 0.8, noise: 0.07, fill: 0.86, contrast: 0.8 };
+  // fill: fraction of the shorter side covered by the sender's codes; cy: vertical aim point
+  // (the user centres the codes in the viewfinder, which sits at 38% of the screen height).
+  const opts = { rot: 4, skew: 0.04, blur: 0.8, noise: 0.07, fill: 0.86, contrast: 0.8, cy: H > W ? 0.4 : 0.5 };
   let t = 0;
   async function feed(dataUrl) {
     const img = new Image();
@@ -33,10 +35,10 @@
     ctx.filter = "none";
     ctx.fillStyle = "#3a3a3a";
     ctx.fillRect(0, 0, W, H);
-    ctx.translate(W / 2 + Math.sin(t / 7) * 8, H / 2 + Math.cos(t / 9) * 6); // hand shake
+    ctx.translate(W / 2 + Math.sin(t / 7) * 8, H * opts.cy + Math.cos(t / 9) * 6); // hand shake
     ctx.rotate(((opts.rot + Math.sin(t / 11)) * Math.PI) / 180);
     ctx.transform(1, opts.skew, opts.skew / 2, 1, 0, 0);
-    const s = (H * opts.fill) / img.height;
+    const s = (Math.min(W, H) * opts.fill) / img.height;
     ctx.filter = `blur(${opts.blur}px) contrast(${opts.contrast})`;
     ctx.drawImage(img, (-img.width * s) / 2, (-img.height * s) / 2, img.width * s, img.height * s);
     ctx.restore();

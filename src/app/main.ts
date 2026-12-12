@@ -286,6 +286,19 @@ function receiving() {
   let doneAt = 0;
 
   const scanner = new Scanner(video, (codes) => worker.postMessage({ type: "packets", list: codes }, codes.map((c) => c.buffer)));
+  // Decode the part of the video under the viewfinder (plus a margin), accounting for the
+  // object-fit: cover scaling of the preview.
+  scanner.crop = (vw, vh) => {
+    const v = video.getBoundingClientRect();
+    const f = finder.getBoundingClientRect();
+    const scale = Math.max(v.width / vw, v.height / vh);
+    const offX = v.left + (v.width - vw * scale) / 2;
+    const offY = v.top + (v.height - vh * scale) / 2;
+    const cx = (f.left + f.width / 2 - offX) / scale;
+    const cy = (f.top + f.height / 2 - offY) / scale;
+    const side = Math.min(vw, vh, (f.width * 1.2) / scale);
+    return { side, sx: Math.min(Math.max(0, cx - side / 2), vw - side), sy: Math.min(Math.max(0, cy - side / 2), vh - side) };
+  };
   const stopAll = () => {
     scanner.stop();
     worker.terminate();
@@ -537,7 +550,7 @@ function info() {
       <p>The sending screen shows a fast-changing grid of QR codes. Each code carries a small, self-contained piece of a mathematically mixed version of your file (a “fountain code”). The receiving camera can start at any moment, miss codes, or look away for a while — any large enough collection of codes rebuilds the file, which is then checked with SHA-256 so it is byte-for-byte identical to the original.</p>
       <h2>Privacy</h2>
       <ul>
-        <li><b>Nothing goes online.</b> blink makes no network requests after it is installed. There are no accounts, servers, analytics or trackers.</li>
+        <li><b>Your files never go online.</b> Transfers happen only through the screen and camera. There are no accounts, servers, analytics or trackers. When you are online, blink only checks its own website for app updates.</li>
         <li><b>Your camera stays on the device.</b> Camera frames are decoded locally and never stored.</li>
       </ul>
       <h2>What a lock protects — and what it doesn't</h2>

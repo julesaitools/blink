@@ -19,7 +19,8 @@ const fakeCam = readFileSync(new URL("./fake-camera.js", import.meta.url), "utf8
 const sha = (b) => createHash("sha256").update(b).digest("hex");
 const results = [];
 
-async function setup(browser, { offline = false, cam = [1280, 720] } = {}) {
+// Phone held in portrait: the camera stream is portrait too (as on a real iPhone).
+async function setup(browser, { offline = false, cam = [720, 1280] } = {}) {
   const sctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   const rctx = await browser.newContext({ ...devices["iPhone 13"], deviceScaleFactor: 1, acceptDownloads: true });
   await rctx.addInitScript(`window.__fakeCamSize = ${JSON.stringify(cam)};`);
@@ -126,11 +127,18 @@ async function fileScenario(browser, { name, mime, data, lock, speed, drop, star
   const s = await setup(browser, { offline, cam });
   const code = await startSending(s.sender, { name, mimeType: mime, buffer: data }, { lock, speed });
   let typed = false;
+  let shot = false;
+  const shots = process.env.SHOTS;
   const r = await relay(s.sender, s.receiver, {
     drop,
     startAfterMs,
     pause,
-    onTick: async () => {
+    onTick: async (elapsed) => {
+      if (shots && !shot && elapsed > 2500) {
+        shot = true;
+        await s.receiver.screenshot({ path: `${shots}/${name}-receiving.png` });
+        await s.sender.screenshot({ path: `${shots}/${name}-sender.png` });
+      }
       if (code && !typed && (await s.receiver.$("[data-codeinput]"))) {
         await s.receiver.fill("[data-codeinput]", code.toLowerCase().replace(/-/g, " "));
         typed = true;
@@ -138,6 +146,7 @@ async function fileScenario(browser, { name, mime, data, lock, speed, drop, star
     },
   });
   if (!(await s.receiver.$(".result"))) throw new Error("receiver did not complete: " + (await s.receiver.textContent("body")).slice(0, 300));
+  if (shots) await s.receiver.screenshot({ path: `${shots}/${name}-result.png` });
   const got = await download(s.receiver);
   const same = sha(got) === sha(data);
   if (!same) throw new Error(`HASH MISMATCH ${got.length} vs ${data.length}`);
@@ -197,13 +206,13 @@ await scenario("offline (service worker, network disabled)", (browser) =>
 );
 
 await scenario("5 MB binary (fast preset, 1080p camera)", (browser) =>
-  fileScenario(browser, { name: "big.bin", mime: "application/octet-stream", data: randomBytes(5_000_000), speed: "fast", cam: [1920, 1080] }),
+  fileScenario(browser, { name: "big.bin", mime: "application/octet-stream", data: randomBytes(5_000_000), speed: "fast", cam: [1080, 1920] }),
 );
 
 await scenario("fast preset with 720p camera: documented limit + guidance shown", async (browser) => {
   // Expected NOT to transfer (too few camera pixels per QR module, see bench/channel.ts).
   // What we verify is that the receiver explains what to do instead of silently hanging.
-  const s = await setup(browser, { cam: [1280, 720] });
+  const s = await setup(browser, { cam: [720, 1280] });
   await startSending(s.sender, { name: "x.bin", mimeType: "application/octet-stream", buffer: randomBytes(100_000) }, { speed: "fast" });
   let hint = "";
   await relay(s.sender, s.receiver, {

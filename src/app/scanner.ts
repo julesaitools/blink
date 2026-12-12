@@ -16,6 +16,8 @@ export class Scanner {
   private ctx = this.canvas.getContext("2d", { willReadFrequently: true })!;
   private running = false;
   private nextId = 0;
+  /** Region of the video frame (in video pixels) to decode; defaults to the centre square. */
+  crop?: (vw: number, vh: number) => { sx: number; sy: number; side: number };
   stats: ScannerStats = { framesDecoded: 0, codesFound: 0, lastCodeAt: 0, lastUnreadableAt: 0, avgDecodeMs: 0 };
 
   constructor(
@@ -86,9 +88,10 @@ export class Scanner {
     const vw = this.video.videoWidth;
     const vh = this.video.videoHeight;
     if (!slot || !vw || !vh) return;
-    const side = Math.min(vw, vh);
-    const sx = (vw - side) / 2;
-    const sy = (vh - side) / 2;
+    const c = this.crop?.(vw, vh);
+    const side = Math.round(c?.side ?? Math.min(vw, vh));
+    const sx = Math.round(c?.sx ?? (vw - side) / 2);
+    const sy = Math.round(c?.sy ?? (vh - side) / 2);
     if (this.canvas.width !== side) {
       this.canvas.width = side;
       this.canvas.height = side;

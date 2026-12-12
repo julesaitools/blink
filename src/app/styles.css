@@ -600,14 +600,14 @@ textarea.message {
 .shade {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 42%, transparent 0, transparent 34vmin, rgba(0, 0, 0, 0.45) 60vmin);
+  background: radial-gradient(circle at 50% 38%, transparent 0, transparent 34vmin, rgba(0, 0, 0, 0.45) 64vmin);
   pointer-events: none;
 }
 .finder {
   position: absolute;
   left: 50%;
-  top: 42%;
-  width: min(78vw, 62vh);
+  top: 38%;
+  width: min(90vw, 46vh, 640px);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   pointer-events: none;
