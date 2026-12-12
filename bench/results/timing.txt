@@ -1,0 +1,31 @@
+Distinct packets/s (and x bytes/code => goodput). readout 25 ms, LCD 8 ms, p_static 0.95, fill 0.8
+
+camera 30 fps, decoder keeps up with 15 frames/s
+display fps:        6     8    10    12    15    20    24    30
+1x1 (frames/s)    6.0   7.7   9.1   8.2   7.1   4.0   1.9   0.0
+2x2 (frames/s)    6.0   7.8   9.5   9.8   9.2   6.9   5.3   3.2
+3x3 (frames/s)    6.0   7.8   9.6  10.4   9.9   7.8   6.5   4.7
+
+camera 30 fps, decoder keeps up with 30 frames/s
+display fps:        6     8    10    12    15    20    24    30
+1x1 (frames/s)    6.0   8.0   9.9  11.7  13.1   8.0   3.9   0.0
+2x2 (frames/s)    6.0   8.0  10.0  11.8  14.4  13.7  10.7   6.4
+3x3 (frames/s)    6.0   8.0  10.0  11.9  14.5  15.6  13.0   9.3
+
+camera 60 fps, decoder keeps up with 15 frames/s
+display fps:        6     8    10    12    15    20    24    30
+1x1 (frames/s)    6.0   7.7   9.1   8.1   6.1   4.0   1.9   0.0
+2x2 (frames/s)    6.0   7.8   9.5   9.8   8.6   6.8   5.3   3.4
+3x3 (frames/s)    6.0   7.8   9.6  10.4   9.4   7.8   6.5   5.0
+
+camera 60 fps, decoder keeps up with 30 frames/s
+display fps:        6     8    10    12    15    20    24    30
+1x1 (frames/s)    6.0   8.0   9.9  11.7  12.8   8.0   3.9   0.0
+2x2 (frames/s)    6.0   8.0  10.0  11.8  14.4  13.7  10.8   6.9
+3x3 (frames/s)    6.0   8.0  10.0  11.9  14.5  15.6  13.0   9.9
+
+camera 60 fps, decoder keeps up with 60 frames/s
+display fps:        6     8    10    12    15    20    24    30
+1x1 (frames/s)    6.0   8.0  10.0  12.0  14.8  16.0   7.7   0.0
+2x2 (frames/s)    6.0   8.0  10.0  12.0  15.0  19.4  21.3  12.5
+3x3 (frames/s)    6.0   8.0  10.0  12.0  15.0  19.6  23.0  18.2

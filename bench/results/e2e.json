@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-12T14:40:21.323Z",
+  "results": [
+    {
+      "name": "fast preset with 720p camera: documented limit + guidance shown",
+      "ok": true,
+      "transferred": false,
+      "guidance": "Move closer",
+      "wall": 21.037
+    }
+  ]
+}

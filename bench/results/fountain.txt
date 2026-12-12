@@ -1,0 +1,36 @@
+
+== production decoder: peeling + Gaussian elimination fallback ==
+K	scenario		mean	p95	max	ms/run
+1	from start, 0% loss 	1.000	1.000	1.000	0.0
+1	from start, 20% loss	1.000	1.000	1.000	0.0
+1	join late, 30% loss 	1.000	1.000	1.000	0.0
+5	from start, 0% loss 	1.000	1.000	1.000	0.0
+5	from start, 20% loss	1.085	1.600	1.800	0.0
+5	join late, 30% loss 	1.220	1.800	2.000	0.0
+20	from start, 0% loss 	1.000	1.000	1.000	0.0
+20	from start, 20% loss	1.104	1.450	1.500	0.2
+20	join late, 30% loss 	1.063	1.200	1.250	0.2
+100	from start, 0% loss 	1.000	1.000	1.000	0.1
+100	from start, 20% loss	1.015	1.040	1.090	0.4
+100	join late, 30% loss 	1.021	1.060	1.060	1.2
+256	from start, 0% loss 	1.000	1.000	1.000	0.2
+256	from start, 20% loss	1.006	1.016	1.027	1.4
+256	join late, 30% loss 	1.012	1.031	1.031	7.8
+1000	from start, 0% loss 	1.015	1.015	1.015	25.8
+1000	from start, 20% loss	1.014	1.017	1.017	21.1
+1000	join late, 30% loss 	1.010	1.016	1.016	25.4
+4500	from start, 0% loss 	1.057	1.057	1.057	36.5
+4500	from start, 20% loss	1.015	1.016	1.016	768.5
+4500	join late, 30% loss 	1.015	1.016	1.016	890.8
+8400	from start, 0% loss 	1.054	1.054	1.054	1735.9
+8400	from start, 20% loss	1.060	1.067	1.067	766.8
+8400	join late, 30% loss 	1.064	1.110	1.110	400.8
+
+== ablation: peeling only (LT range) ==
+K	scenario		mean	p95	max	ms/run
+1000	from start, 0% loss 	1.091	1.091	1.091	5.8
+1000	from start, 20% loss	1.105	1.156	1.156	5.1
+1000	join late, 30% loss 	1.127	1.181	1.181	5.4
+4500	from start, 0% loss 	1.057	1.057	1.057	34.2
+4500	from start, 20% loss	1.078	1.137	1.137	32.6
+4500	join late, 30% loss 	1.082	1.116	1.116	44.1
