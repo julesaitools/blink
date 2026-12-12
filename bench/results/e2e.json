@@ -1,36 +1,116 @@
 {
-  "date": "2026-12-12T14:49:08.277Z",
+  "date": "2026-12-12T14:53:30.159Z",
   "results": [
+    {
+      "name": "short text message",
+      "ok": true,
+      "identical": true,
+      "seconds": 0.139,
+      "relayedFrames": 2,
+      "wall": 1.276
+    },
     {
       "name": "100 KB image",
       "ok": true,
-      "bytes": 99257,
+      "bytes": 99155,
       "identical": true,
-      "seconds": 3.856,
-      "relayedFrames": 103,
+      "seconds": 3.842,
+      "relayedFrames": 117,
       "droppedFrames": 0,
-      "goodputKBps": 25.7,
+      "goodputKBps": 25.8,
       "externalRequests": 0,
-      "wall": 5.682
+      "wall": 5.634
+    },
+    {
+      "name": "1 MB PDF (incompressible content)",
+      "ok": true,
+      "bytes": 1000000,
+      "identical": true,
+      "seconds": 38.635,
+      "relayedFrames": 1173,
+      "droppedFrames": 0,
+      "goodputKBps": 25.9,
+      "externalRequests": 0,
+      "wall": 40.165
     },
     {
       "name": "start receiving halfway",
       "ok": true,
       "bytes": 150000,
       "identical": true,
-      "seconds": 6.002,
-      "relayedFrames": 161,
+      "seconds": 5.843,
+      "relayedFrames": 179,
+      "droppedFrames": 0,
+      "goodputKBps": 25.7,
+      "externalRequests": 0,
+      "wall": 13.282
+    },
+    {
+      "name": "interrupt and resume",
+      "ok": true,
+      "bytes": 200000,
+      "identical": true,
+      "seconds": 12.683,
+      "relayedFrames": 236,
+      "droppedFrames": 0,
+      "goodputKBps": 15.8,
+      "externalRequests": 0,
+      "wall": 14.129
+    },
+    {
+      "name": "50% simulated frame loss",
+      "ok": true,
+      "bytes": 150000,
+      "identical": true,
+      "seconds": 8.338,
+      "relayedFrames": 211,
+      "droppedFrames": 223,
+      "goodputKBps": 18,
+      "externalRequests": 0,
+      "wall": 9.817
+    },
+    {
+      "name": "encrypted transfer with secret code",
+      "ok": true,
+      "bytes": 80000,
+      "identical": true,
+      "seconds": 3.194,
+      "relayedFrames": 84,
       "droppedFrames": 0,
       "goodputKBps": 25,
       "externalRequests": 0,
-      "wall": 13.567
+      "wall": 4.802
+    },
+    {
+      "name": "offline (service worker, network disabled)",
+      "ok": true,
+      "bytes": 60000,
+      "identical": true,
+      "seconds": 2.403,
+      "relayedFrames": 63,
+      "droppedFrames": 0,
+      "goodputKBps": 25,
+      "externalRequests": 0,
+      "wall": 4.084
+    },
+    {
+      "name": "5 MB binary (fast preset, 1080p camera)",
+      "ok": true,
+      "bytes": 5000000,
+      "identical": true,
+      "seconds": 128.492,
+      "relayedFrames": 1754,
+      "droppedFrames": 0,
+      "goodputKBps": 38.9,
+      "externalRequests": 0,
+      "wall": 130.113
     },
     {
       "name": "fast preset with 720p camera: documented limit + guidance shown",
       "ok": true,
       "transferred": false,
       "guidance": "Move closer",
-      "wall": 21.001
+      "wall": 20.982
     }
   ]
 }

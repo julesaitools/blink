@@ -23,8 +23,8 @@ opened from an HTTPS address once. After that it is cached on the device and wor
 ### Option A — GitHub Pages (recommended, 2 minutes, free)
 
 1. On GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-2. Merge this branch into `main` (or run the *Deploy to GitHub Pages* workflow manually from
-   the Actions tab on any branch you choose). The workflow runs the tests, builds and publishes.
+2. Merge this branch into `main`. The *Deploy to GitHub Pages* workflow runs the tests, builds
+   and publishes (it can also be re-run by hand from the Actions tab).
 3. Open **`https://julesaitools.github.io/blink/`**
    * **MacBook (Safari or Chrome):** open the address. Optionally *File → Add to Dock* (Safari)
      or the install icon in Chrome's address bar.
@@ -79,19 +79,19 @@ Three kinds of evidence, clearly separated:
 
 | Scenario | Result | Time | Effective speed |
 |---|---|---|---|
-| Short text message | ✅ identical | 0.2 s (3 frames) | — |
-| 100 KB image (real JPEG) | ✅ SHA-256 identical | 3.9 s | 25.6 KB/s |
+| Short text message | ✅ identical | 0.14 s (2 frames) | — |
+| 100 KB image (real JPEG) | ✅ SHA-256 identical | 3.8 s | 25.8 KB/s |
 | 1 MB PDF (incompressible) | ✅ SHA-256 identical | 38.6 s | 25.9 KB/s |
-| 5 MB binary, *Fast* preset, 1080p camera | ✅ SHA-256 identical | 137 s | 36.4 KB/s |
-| Start receiving 6 s into the transmission | ✅ identical | 5.9 s | 25.5 KB/s |
-| Camera pointed away for 5 s mid-transfer, then back | ✅ identical | 12.7 s (incl. 5 s away) | — |
-| 50 % of camera frames lost | ✅ identical | 7.4 s | 20.3 KB/s |
-| Locked (encrypted) transfer, code typed on receiver | ✅ identical | 3.2 s | 25.4 KB/s |
-| Offline: service worker installed, network disabled, reload, transfer | ✅ identical | 2.4 s | 24.9 KB/s |
+| 5 MB binary, *Fast* preset, 1080p camera | ✅ SHA-256 identical | 128 s | 38.9 KB/s |
+| Start receiving 6 s into the transmission | ✅ identical | 5.8 s | 25.7 KB/s |
+| Camera pointed away for 5 s mid-transfer, then back | ✅ identical | 12.7 s (incl. 5 s away) | 15.8 KB/s overall |
+| 50 % of camera frames lost | ✅ identical | 8.3 s | 18.0 KB/s |
+| Locked (encrypted) transfer, code typed on receiver | ✅ identical | 3.2 s | 25.0 KB/s |
+| Offline: service worker installed, network disabled, reload, transfer | ✅ identical | 2.4 s | 25.0 KB/s |
 | No requests to any other origin during any scenario | ✅ 0 external requests | | |
 | *Fast* preset with a 720p camera (expected to fail) | ✅ fails as predicted *and* the receiver shows "Move closer" guidance | | |
 
-Raw results: `bench/results/e2e.json`. (Speeds are for the default *Normal* preset unless stated;
+All 10 scenarios passed in a single run; raw results in `bench/results/e2e.json` and `bench/results/e2e.log`. (Speeds are for the default *Normal* preset unless stated;
 the relay loop in headless Chromium captures ~13–27 frames/s, so these are a reasonable
 stand-in for a 30 fps phone camera, but they are not a measurement of one.)
 
@@ -165,7 +165,7 @@ percentage, speed and time remaining.
 |---|---|
 | Channel simulation, 1080p camera, "handheld" model (`bench/results/channel-1080p.txt`) | 2×2 v20: 3.4 KB per captured frame, 100 % decoded; 2×2 v25 (5.1 KB): 81 %; zxing decode ≈ 15–19 ms per 1080p frame on one x86 core |
 | Timing model, 30 fps camera, decoder keeping up (`bench/results/timing.txt`) | 2×2 grid at 15 fps → ~14.4 distinct frames/s → **≈ 48 KB/s** for v20 |
-| Browser E2E (simulated camera) | 25–26 KB/s at *Normal*, **36 KB/s at *Fast*** (5 MB in 137 s) |
+| Browser E2E (simulated camera) | 25–26 KB/s at *Normal*, **39 KB/s at *Fast*** (5 MB in 128 s) |
 | Published real-device results by others | Decimen laptop→phone tuned 20–25 KB/s; RaptorQR (4×v30, iPhone 16, lab) 180 KB/s; blastQR 1 code 25 fps ≈ 64 KB/s, 12 codes at 60 fps ≈ 1.7 MB/s on native apps |
 
 **My honest expectation for MacBook → iPhone in Safari:** 15–40 KB/s handheld depending on
