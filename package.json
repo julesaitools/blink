@@ -1,0 +1,42 @@
+{
+  "name": "blink",
+  "version": "1.0.0",
+  "description": "Offline optical data transfer: move files between devices with animated QR codes.",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "vite --host",
+    "build": "tsc -p . && vite build",
+    "preview": "vite preview --host --port 4173",
+    "e2e": "node e2e/e2e.mjs",
+    "bench:fountain": "tsx bench/fountain-sim.ts",
+    "bench:channel": "tsx bench/channel.ts",
+    "bench:timing": "tsx bench/timing.ts",
+    "icons": "node scripts/make-icons.mjs",
+    "serve:https": "vite build && BLINK_HTTPS=1 vite preview --host --port 4443"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/julesaitools/blink.git"
+  },
+  "bugs": {
+    "url": "https://github.com/julesaitools/blink/issues"
+  },
+  "homepage": "https://github.com/julesaitools/blink#readme",
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "qrcode": "^1.5.4",
+    "zxing-wasm": "^3.1.9"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  },
+  "type": "module",
+  "private": true
+}
